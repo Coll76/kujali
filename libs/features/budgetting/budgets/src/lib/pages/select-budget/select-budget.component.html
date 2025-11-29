@@ -12,13 +12,15 @@
       </kujali-finance-search-header-card>
     </kujali-finance-toolbar>
 
-    <div *ngIf="showFilter" class="filter-section">
-      <!-- <kujali-invoices-filter (filterChanged)='fieldsFilter($event)'>
-			</kujali-invoices-filter> -->
-    </div>
+    @if (showFilter) {
+      <div class="filter-section">
+        <!-- Filter component here -->
+      </div>
+    }
 
     <div class="table-container">
-      <app-budget-table [budgets$]="allBudgets$"></app-budget-table>
+      <!-- Pass signal as observable using a helper or directly if the component supports it -->
+      <app-budget-table [budgets$]="allBudgets() | async"></app-budget-table>
     </div>
   </div>
 </app-page>
